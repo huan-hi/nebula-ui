@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, user-scalable=no">
 
 <title>Nebula Client</title>
 
@@ -19,18 +20,17 @@
 
 body{
 
-    width:100vw;
-    height:100vh;
+    background:transparent;
+
+    min-height:100vh;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
-    overflow:hidden;
-
     font-family:"Inter","PingFang SC",sans-serif;
 
-    background:transparent;
+    overflow:hidden;
 }
 
 /* 主面板 */
@@ -38,11 +38,10 @@ body{
 .panel{
 
     width:365px;
+
     max-width:92vw;
 
-    max-height:84vh;
-
-    overflow:hidden;
+    padding:16px;
 
     border-radius:28px;
 
@@ -53,7 +52,7 @@ body{
         rgba(17,24,39,.82)
     );
 
-    backdrop-filter:blur(30px);
+    backdrop-filter:blur(28px);
 
     border:1px solid rgba(255,255,255,.08);
 
@@ -68,37 +67,26 @@ body{
 
     from{
         opacity:0;
-        transform:scale(.96) translateY(10px);
+        transform:translateY(10px) scale(.97);
     }
 
     to{
         opacity:1;
-        transform:scale(1) translateY(0);
+        transform:translateY(0) scale(1);
     }
 }
 
-/* 顶栏 */
+/* 顶部 */
 
-.topbar{
-
-    padding:18px;
-
-    border-bottom:1px solid rgba(255,255,255,.06);
-
-    background:rgba(255,255,255,.02);
-}
-
-.top-row{
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.logo{
+.panel-title{
 
     font-size:24px;
+
     font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:18px;
 
     background:linear-gradient(
         90deg,
@@ -110,196 +98,177 @@ body{
     -webkit-text-fill-color:transparent;
 }
 
-.status{
+/* 网格 */
 
-    font-size:11px;
+.func-grid{
 
-    color:#4ade80;
+    display:grid;
 
-    padding:6px 10px;
+    grid-template-columns:1fr;
 
-    border-radius:999px;
+    gap:12px;
 
-    background:rgba(74,222,128,.08);
-
-    border:1px solid rgba(74,222,128,.15);
-}
-
-.sub{
-
-    margin-top:8px;
-
-    color:#94a3b8;
-
-    font-size:12px;
-}
-
-/* 分类栏 */
-
-.tabs{
-
-    display:flex;
-
-    gap:8px;
-
-    padding:14px 16px;
-}
-
-.tab{
-
-    flex:1;
-
-    height:38px;
-
-    border:none;
-
-    border-radius:14px;
-
-    background:rgba(255,255,255,.04);
-
-    color:#cbd5e1;
-
-    font-size:13px;
-
-    transition:.25s;
-
-    cursor:pointer;
-}
-
-.tab.active{
-
-    background:linear-gradient(
-        135deg,
-        #2563eb,
-        #7c3aed
-    );
-
-    color:white;
-
-    box-shadow:
-    0 8px 20px rgba(59,130,246,.28);
-}
-
-/* 页面 */
-
-.pages{
-
-    padding:0 16px 16px 16px;
-
-    max-height:60vh;
+    max-height:70vh;
 
     overflow:auto;
+
+    padding-right:2px;
 }
 
-.page{
-    display:none;
-    animation:fade .25s ease;
-}
+/* 按钮 */
 
-.page.active{
-    display:block;
-}
-
-@keyframes fade{
-
-    from{
-        opacity:0;
-        transform:translateY(8px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* 卡片 */
-
-.card{
+.func-btn{
 
     position:relative;
 
-    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 
-    margin-bottom:14px;
+    width:100%;
 
-    padding:16px;
+    min-height:60px;
 
-    border-radius:22px;
+    padding:0 18px;
 
-    background:rgba(255,255,255,.04);
+    border:none;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.06),
+        rgba(255,255,255,.03)
+    );
 
     border:1px solid rgba(255,255,255,.06);
 
+    color:white;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
     transition:.25s;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 4px 20px rgba(0,0,0,.22);
 }
 
-.card:active{
-
-    transform:scale(.985);
-
-    background:rgba(255,255,255,.06);
-}
-
-.card::before{
+.func-btn::before{
 
     content:"";
 
     position:absolute;
 
-    width:100px;
-    height:100px;
+    width:120px;
+    height:120px;
 
     border-radius:50%;
 
     background:rgba(255,255,255,.03);
 
-    top:-50px;
-    right:-50px;
+    top:-60px;
+    right:-60px;
 }
 
-.card-top{
+.func-btn:active{
+
+    transform:scale(.98);
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(37,99,235,.25),
+        rgba(124,58,237,.18)
+    );
+}
+
+.func-left{
 
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    gap:14px;
+
+    z-index:2;
 }
 
-.card-title{
+.func-icon{
 
-    color:white;
-
-    font-size:15px;
-
-    font-weight:600;
-}
-
-.card-desc{
-
-    margin-top:7px;
-
-    color:#94a3b8;
-
-    font-size:12px;
-
-    line-height:1.5;
-}
-
-/* 按钮 */
-
-.action-btn{
-
-    border:none;
-
-    min-width:72px;
-
-    height:34px;
-
-    padding:0 14px;
+    width:38px;
+    height:38px;
 
     border-radius:12px;
 
-    background:linear-gradient(
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(37,99,235,.28),
+        rgba(124,58,237,.28)
+    );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.func-text{
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.func-name{
+
+    font-size:14px;
+    font-weight:600;
+
+    color:white;
+}
+
+.func-desc{
+
+    margin-top:3px;
+
+    font-size:11px;
+
+    color:#94a3b8;
+}
+
+/* 状态按钮 */
+
+.func-state{
+
+    min-width:64px;
+
+    height:32px;
+
+    padding:0 12px;
+
+    border-radius:11px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:12px;
+    font-weight:600;
+
+    background:
+    linear-gradient(
         135deg,
         #2563eb,
         #7c3aed
@@ -307,17 +276,10 @@ body{
 
     color:white;
 
-    font-size:12px;
-    font-weight:600;
+    z-index:2;
 
-    cursor:pointer;
-
-    transition:.25s;
-}
-
-.action-btn:active{
-
-    transform:scale(.94);
+    box-shadow:
+    0 6px 16px rgba(37,99,235,.3);
 }
 
 /* 滚动条 */
@@ -338,374 +300,390 @@ body{
 
 <div class="panel">
 
-    <!-- 顶部 -->
-
-    <div class="topbar">
-
-        <div class="top-row">
-
-            <div class="logo">
-                Nebula
-            </div>
-
-            <div class="status">
-                ● Online
-            </div>
-
-        </div>
-
-        <div class="sub">
-            Minecraft China Edition · Advanced UI
-        </div>
-
+    <div class="panel-title">
+        Nebula Client
     </div>
 
-    <!-- 分类 -->
+    <div class="func-grid">
 
-    <div class="tabs">
+        <!-- FPS -->
 
-        <button class="tab active"
-        onclick="switchPage('main',this)">
-            功能
-        </button>
+        <button class="func-btn btn-music"
+        onclick="window.JsBridge.FPSdisplay()">
 
-        <button class="tab"
-        onclick="switchPage('visual',this)">
-            视觉
-        </button>
+            <div class="func-left">
 
-        <button class="tab"
-        onclick="switchPage('account',this)">
-            账号
-        </button>
+                <div class="func-icon">
+                    FPS
+                </div>
 
-    </div>
+                <div class="func-text">
 
-    <!-- 页面 -->
-
-    <div class="pages">
-
-        <!-- 功能 -->
-
-        <div class="page active" id="main">
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title"
+                    <div class="func-name"
                     id="musicBtnText">
                         显示FPS
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.FPSdisplay()">
-                        开启
-                    </button>
+                    <div class="func-desc">
+                        实时显示当前游戏帧率
+                    </div>
 
-                </div>
-
-                <div class="card-desc">
-                    实时显示当前游戏帧率状态
                 </div>
 
             </div>
 
-            <div class="card">
+            <div class="func-state">
+                开启
+            </div>
 
-                <div class="card-top">
+        </button>
 
-                    <div class="card-title">
+        <!-- 加载材质 -->
+
+        <button class="func-btn btn-material"
+        onclick="window.JsBridge.loadMaterial()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    TX
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
                         加载材质
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.loadMaterial()">
-                        加载
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    加载客户端资源与材质包
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        解压材质
+                    <div class="func-desc">
+                        加载资源包与客户端材质
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.extractMaterial()">
-                        解压
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    自动解压资源文件
                 </div>
 
             </div>
 
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        删除EN
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.deleteEN()">
-                        删除
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    清理热文件
-                </div>
-
+            <div class="func-state">
+                加载
             </div>
 
-        </div>
+        </button>
 
-        <!-- 视觉 -->
+        <!-- 导出账号 -->
 
-        <div class="page" id="visual">
+        <button class="func-btn btn-export"
+        onclick="window.JsBridge.exportAccount()">
 
-            <div class="card">
+            <div class="func-left">
 
-                <div class="card-top">
-
-                    <div class="card-title">
-                        矿物透视
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.toggleXray()">
-                        启用
-                    </button>
-
+                <div class="func-icon">
+                    ↑
                 </div>
 
-                <div class="card-desc">
-                    高亮地下矿物资源
-                </div>
+                <div class="func-text">
 
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        伽马复写
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.toggleNightVision()">
-                        开启
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    提高夜间与洞穴亮度
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        灵魂出窍
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.toggleFreeCam()">
-                        开启
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    自由分离视角观察地图
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        XX模糊
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.toggleDepthOfField()">
-                        开启
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    高级动态景深模糊效果
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        召唤坐骑
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.summonVehicle()">
-                        召唤
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    快速生成游戏坐骑
-                </div>
-
-            </div>
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
-                        传送菜单
-                    </div>
-
-                    <button class="action-btn"
-                    onclick="window.JsBridge.loadPyScript()">
-                        打开
-                    </button>
-
-                </div>
-
-                <div class="card-desc">
-                    快速打开坐标传送菜单
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- 账号 -->
-
-        <div class="page" id="account">
-
-            <div class="card">
-
-                <div class="card-top">
-
-                    <div class="card-title">
+                    <div class="func-name">
                         导出账号
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.exportAccount()">
-                        导出
-                    </button>
+                    <div class="func-desc">
+                        导出当前账号数据
+                    </div>
 
-                </div>
-
-                <div class="card-desc">
-                    导出当前账号登录数据
                 </div>
 
             </div>
 
-            <div class="card">
+            <div class="func-state">
+                导出
+            </div>
 
-                <div class="card-top">
+        </button>
 
-                    <div class="card-title">
+        <!-- 导入账号 -->
+
+        <button class="func-btn btn-import"
+        onclick="window.JsBridge.importAccount()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    ↓
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
                         导入账号
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.importAccount()">
-                        导入
-                    </button>
+                    <div class="func-desc">
+                        导入本地账号配置
+                    </div>
 
-                </div>
-
-                <div class="card-desc">
-                    导入本地账号配置
                 </div>
 
             </div>
 
-            <div class="card">
+            <div class="func-state">
+                导入
+            </div>
 
-                <div class="card-top">
+        </button>
 
-                    <div class="card-title">
+        <!-- 解压材质 -->
+
+        <button class="func-btn btn-extract"
+        onclick="window.JsBridge.extractMaterial()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    ZIP
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        解压材质
+                    </div>
+
+                    <div class="func-desc">
+                自动解压资源文件
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                解压
+            </div>
+
+        </button>
+
+        <!-- 删除EN -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.deleteEN()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    EN
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        删除EN
+                    </div>
+
+                    <div class="func-desc">
+                        清理英文语言缓存
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                删除
+            </div>
+
+        </button>
+
+        <!-- Cookie -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.toggleCookieLogin()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    CK
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
                         Cookie登录
                     </div>
 
-                    <button class="action-btn"
-                    onclick="window.JsBridge.toggleCookieLogin()">
-                        登录
-                    </button>
+                    <div class="func-desc">
+                        使用Cookie快速登录
+                    </div>
 
-                </div>
-
-                <div class="card-desc">
-                    使用Cookie快速登录账号
                 </div>
 
             </div>
 
-        </div>
+            <div class="func-state">
+                登录
+            </div>
+
+        </button>
+
+        <!-- 传送 -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.loadPyScript()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    TP
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        传送菜单
+                    </div>
+
+                    <div class="func-desc">
+                        快速打开坐标传送
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                打开
+            </div>
+
+        </button>
+
+        <!-- 灵魂出窍 -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.toggleFreeCam()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    FC
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        灵魂出窍
+                    </div>
+
+                    <div class="func-desc">
+                        自由分离观察视角
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                开启
+            </div>
+
+        </button>
+
+        <!-- 透视 -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.toggleXray()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    XR
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        矿物透视
+                    </div>
+
+                    <div class="func-desc">
+                        高亮显示地下矿物
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                启用
+            </div>
+
+        </button>
+
+        <!-- 夜视 -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.toggleNightVision()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    NV
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        伽马复写
+                    </div>
+
+                    <div class="func-desc">
+                        提高夜间与洞穴亮度
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                开启
+            </div>
+
+        </button>
+
+        <!-- 模糊 -->
+
+        <button class="func-btn btn-delete"
+        onclick="window.JsBridge.toggleDepthOfField()">
+
+            <div class="func-left">
+
+                <div class="func-icon">
+                    FX
+                </div>
+
+                <div class="func-text">
+
+                    <div class="func-name">
+                        XX模糊
+                    </div>
+
+                    <div class="func-desc">
+                        高级动态景深效果
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="func-state">
+                开启
+            </div>
+
+        </button>
 
     </div>
 
 </div>
 
 <script>
-
-/* 页面切换 */
-
-function switchPage(id,btn){
-
-    document.querySelectorAll(".page").forEach(page=>{
-
-        page.classList.remove("active");
-
-    });
-
-    document.getElementById(id)
-    .classList.add("active");
-
-    document.querySelectorAll(".tab").forEach(tab=>{
-
-        tab.classList.remove("active");
-
-    });
-
-    btn.classList.add("active");
-}
-
-/* 原始接口 保留 */
 
 function updateMusicBtnText(text) {
 
